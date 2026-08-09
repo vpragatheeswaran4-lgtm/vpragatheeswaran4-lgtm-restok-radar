@@ -1,0 +1,6 @@
+{
+  "name": "Restock Radar",
+  "description": "Modern logistics and inventory management application with adaptive dashboards for Shoppers, Warehouse Managers, and Suppliers.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

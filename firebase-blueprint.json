@@ -1,0 +1,57 @@
+{
+  "schema": {
+    "users": {
+      "type": "collection",
+      "description": "User profiles and roles.",
+      "fields": {
+        "uid": { "type": "string", "required": true, "description": "Auth UID" },
+        "name": { "type": "string", "required": true },
+        "email": { "type": "string", "required": true },
+        "role": { "type": "string", "required": true, "description": "'customer', 'warehouse', or 'supplier'" },
+        "createdAt": { "type": "timestamp", "required": true }
+      }
+    },
+    "products": {
+      "type": "collection",
+      "description": "Inventory products.",
+      "fields": {
+        "id": { "type": "string", "required": true },
+        "name": { "type": "string", "required": true },
+        "category": { "type": "string", "required": true },
+        "stock": { "type": "number", "required": true },
+        "status": { "type": "string", "required": true },
+        "price": { "type": "number", "required": true },
+        "expectedDate": { "type": "string", "required": false },
+        "demandScore": { "type": "number", "required": true },
+        "imageUrl": { "type": "string", "required": true }
+      }
+    },
+    "requests": {
+      "type": "collection",
+      "description": "Restock requests.",
+      "fields": {
+        "id": { "type": "string", "required": true },
+        "productId": { "type": "string", "required": true },
+        "productName": { "type": "string", "required": true },
+        "quantity": { "type": "number", "required": true },
+        "status": { "type": "string", "required": true },
+        "requestedAt": { "type": "string", "required": true },
+        "eta": { "type": "string", "required": false },
+        "logs": {
+          "type": "array",
+          "required": true,
+          "items": {
+            "type": "object",
+            "fields": {
+              "id": { "type": "string", "required": true },
+              "action": { "type": "string", "required": true },
+              "timestamp": { "type": "string", "required": true },
+              "actor": { "type": "string", "required": true },
+              "role": { "type": "string", "required": true }
+            }
+          }
+        }
+      }
+    }
+  }
+}
